@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little surprise for 2027</title>
+<meta name="claude:search" content="An animated New Year 2027 greeting you tap through: a road walk into 2027, fireworks, photo memories, a letter and a heart made of sparks.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#190d24;--road:#55258a;--gold:#ffd479;--pink:#ff6fae;--ink:#f4eafa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Quicksand,sans-serif;text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+section{display:none;height:100%;overflow:auto;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;padding:20px;position:relative}
+section.on{display:flex}
+h1,h2,.hand{font-family:Caveat,cursive;color:var(--gold)}h1{font-size:72px;line-height:1}h2{font-size:42px}
+button{font:700 17px Quicksand,sans-serif;background:var(--pink);color:#2a0a1c;border:0;border-radius:40px;padding:14px 28px;cursor:pointer;flex:none}
+svg{height:55vh;max-width:100%;flex:none}
+.walk{font:700 14px Quicksand;fill:#2a0a1c}
+#photos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;max-width:420px;flex:none}
+figure{flex:0 0 82%;scroll-snap-align:center;background:#f6ecdc;color:#3a2340;padding:10px 10px 14px;font:600 24px Caveat}
+figure div{aspect-ratio:3/4;max-height:45vh;width:100%;background:#2a1738 center/contain no-repeat;display:grid;place-items:center;font-size:60px}
+#letter{display:none;background:#f6ecdc;color:#3a2340;font:600 23px/1.35 Caveat;text-align:left;padding:24px;max-width:420px;border-radius:4px}
+#env{width:250px;height:160px;background:var(--road);position:relative;border-radius:6px;padding:0;flex:none;font-size:52px}
+#env::before{content:"";position:absolute;inset:0 0 45%;background:#6c35a8;clip-path:polygon(0 0,100% 0,50% 100%)}
+#env span{position:relative;top:10px}
+</style></head><body>
+<canvas id="c"></canvas>
+<section class="on"><h2>A little surprise</h2><p id="hi"></p><button onclick="start()">Open it</button></section>
+<section><h2>A little journey, together</h2>
+<svg viewBox="0 0 300 420"><path d="M110 420C300 310 20 210 150 70" fill="none" stroke="#ffd479" stroke-width="62"/><path id="p" d="M110 420C300 310 20 210 150 70" fill="none" stroke="#55258a" stroke-width="56"/><use href="#p"/><path d="M110 420C300 310 20 210 150 70" fill="none" stroke="#fff8" stroke-width="2" stroke-dasharray="10 12"/>
+<text x="150" y="45" text-anchor="middle" fill="#ffd479" style="font:600 42px Caveat">2027</text>
+<g id="w" class="walk" text-anchor="middle"><rect x="-44" y="-13" width="42" height="26" rx="13" fill="#ff6fae"/><text x="-23" y="5">Me</text><rect x="2" y="-13" width="42" height="26" rx="13" fill="#ffd479"/><text x="23" y="5">You</text></g></svg></section>
+<section><h1>Happy<br>New Year!</h1><p class="hand" id="nm" style="font-size:38px"></p><button onclick="go(3)">See our memories</button></section>
+<section><h2>Cute memories</h2><p>Swipe through</p><div id="photos"></div><button onclick="go(4)">Read your letter</button></section>
+<section><h2>A letter for you</h2><button id="env" aria-label="Open the letter" onclick="this.style.display='none';letter.style.display='block';nx.hidden=false"><span>💗</span></button><div id="letter"></div><a href="https://youtu.be/_trU-Wt9ucI" target="_blank" rel="noopener" onclick="ac&&ac.suspend()" style="color:var(--gold);font-weight:700">🎵 Play our song</a><button id="nx" hidden onclick="go(5)">One last thing</button></section>
+<section style="justify-content:flex-end;padding-bottom:12vh"><h2 id="end"></h2><p class="hand" style="font-size:26px">6 years down, a lifetime to go</p><button onclick="go(0)">Watch again</button></section>
+<script>
+// ---- EDIT THESE ----
+const NAME="Shatakshi", FROM="Nikhil";
+const PHOTOS=[{"src": "Photo1.jpg", "text": "Where our story has ink on it"}, {"src": "Photo2.jpg", "text": "Your head, my shoulder"}, {"src": "Photo3.jpg", "text": "Dressed up, side by side"}, {"src": "Photo4.jpg", "text": "Under the tall trees"}, {"src": "Photo5.jpg", "text": "Game on, together"}];
+const LETTER=`Dear ${NAME},
+
+2021 to 2026. Six years of us, and I still smile like an idiot when your name lights up my phone.
+
+You have been my best friend, my favourite argument and my safest place. We grew up a little, changed a lot, and somehow kept choosing each other.
+
+“If I had to start again, I would still find my way to you.”
+
+“Home was never a place. It was your head on my shoulder.”
+
+Six years is a lovely beginning. I want the rest of my life with you: every New Year, every grey hair, every last bite of food you steal from my plate.
+
+Will you keep walking with me?
+
+Forever yours, ${FROM}`;
+// --------------------
+const S=[...document.querySelectorAll('section')],x=c.getContext('2d');
+hi.textContent="Made only for "+NAME;nm.textContent=NAME;end.textContent="Happy New Year, "+NAME;
+document.getElementById('letter').style.whiteSpace='pre-line';document.getElementById('letter').textContent=LETTER;
+PHOTOS.forEach(p=>{const f=document.createElement('figure'),d=document.createElement('div');p.src?d.style.backgroundImage=`url(${p.src})`:d.textContent='📷';f.append(d,p.text);photos.append(f)});
+let cur=0,ac,parts=[],timer;
+function note(f,t){const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.frequency.value=f;g.gain.setValueAtTime(.08,s);g.gain.exponentialRampToValueAtTime(.001,s+1);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+1)}
+function tune(){[262,392,523,659,523,392,220,330,440,523,440,330,175,262,349,440,349,262,196,294,392,494,587,494].forEach((f,i)=>note(f,i*.36))}
+function start(){try{if(!ac){ac=new AudioContext();tune();setInterval(tune,8640)}}catch(e){}go(1);
+ const p=document.getElementById('p'),L=p.getTotalLength();let t0;
+ requestAnimationFrame(function step(t){t0??=t;const k=Math.min((t-t0)/5000,1),q=p.getPointAtLength(k*L);w.setAttribute('transform',`translate(${q.x} ${q.y})`);k<1?requestAnimationFrame(step):go(2)})}
+function go(i){S[cur].classList.remove('on');S[cur=i].classList.add('on');clearInterval(timer);parts=[];
+ if(i==2){burst();timer=setInterval(burst,800)}
+ if(i==5)heart()}
+function burst(){const cx=Math.random()*c.width,cy=c.height*(.1+Math.random()*.4),col=['#ffd479','#ff6fae','#b98cff'][Math.random()*3|0];for(let n=0;n<60;n++){const a=Math.random()*6.28,v=1+Math.random()*4;parts.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,col})}}
+function heart(){const s=Math.min(c.width,c.height)/40;for(let n=0;n<700;n++){const t=Math.random()*6.28;parts.push({x:Math.random()*c.width,y:Math.random()*c.height,tx:c.width/2+16*Math.sin(t)**3*s+Math.random()*8,ty:c.height*.4-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s+Math.random()*8,l:1,col:n%3?'#ffc1dc':'#ff6fae'})}}
+function size(){c.width=innerWidth;c.height=innerHeight}size();onresize=size;
+(function draw(){x.clearRect(0,0,c.width,c.height);parts=parts.filter(p=>p.l>0);for(const p of parts){if(p.tx){p.x+=(p.tx-p.x)*.025;p.y+=(p.ty-p.y)*.025}else{p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.98;p.l-=.015}x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.fillRect(p.x,p.y,3,3)}requestAnimationFrame(draw)})();
+</script></body></html>
